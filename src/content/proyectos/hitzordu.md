@@ -1,7 +1,7 @@
 ---
 title: Hitzordu, reservas de citas accesibles
 description: Un widget de reservas para WordPress hecho en Vue que funciona con cualquier tema, nunca reserva dos veces la misma hora y se usa con teclado.
-client: Proyecto propio
+client: Proyecto propio · Código abierto
 year: 2026
 stack: [Vue 3, TypeScript, PHP, WordPress, Pest]
 repo: https://github.com/alessandro-giuzio/hitzordu
@@ -41,4 +41,4 @@ Para quien gestiona la web: la lista de reservas, el horario de trabajo y los aj
 
 ## Estado
 
-El plugin de WordPress funciona hoy, con WordPress 6.5 o superior y PHP 8.2 o superior. La API en Laravel está en camino. Todo el código está en GitHub.
+El plugin de WordPress funciona hoy, con WordPress 6.5 o superior y PHP 8.2 o superior. La API en Laravel está en camino. Todo el código está en GitHub, con licencia GPL-2.0 o posterior.
