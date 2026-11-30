@@ -175,6 +175,11 @@
       background: none;
       padding: 0;
     }
+    & img {
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
   }
 
   /* Landing page sections: generous vertical rhythm, and room above when jumped to via the nav. */

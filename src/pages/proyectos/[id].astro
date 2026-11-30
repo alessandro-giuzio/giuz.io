@@ -12,14 +12,16 @@ const { proyecto } = Astro.props;
 const { data } = proyecto;
 const { Content } = await render(proyecto);
 
+// Projects with a public repo are source code; client work stays a CreativeWork.
 const schema = [
   {
-    '@type': 'CreativeWork',
+    '@type': data.repo ? 'SoftwareSourceCode' : 'CreativeWork',
     name: data.title,
     description: data.description,
     dateCreated: String(data.year),
     creator: { '@id': personId },
     ...(data.url ? { url: data.url } : {}),
+    ...(data.repo ? { codeRepository: data.repo, programmingLanguage: data.stack } : {}),
   },
 ];
 ---
@@ -32,11 +34,18 @@ const schema = [
       <p class="text-step-1 text-muted">{data.description}</p>
       {data.stack.length > 0 && <p class="font-mono text-step--1 text-muted">{data.stack.join(' · ')}</p>}
       {
-        data.url && (
-          <p>
-            <a href={data.url} class="text-accent underline">
-              Ver el sitio
-            </a>
+        (data.url || data.repo) && (
+          <p class="flex flex-wrap gap-x-6 gap-y-2">
+            {data.url && (
+              <a href={data.url} class="text-accent underline">
+                Ver el sitio
+              </a>
+            )}
+            {data.repo && (
+              <a href={data.repo} class="text-accent underline">
+                Ver el código en GitHub
+              </a>
+            )}
           </p>
         )
       }

@@ -162,7 +162,7 @@ const schema: Record<string, unknown>[] = [
       <section id="proyectos" class="section" aria-labelledby="proyectos-title">
         <p class="eyebrow">Proyectos</p>
         <h2 id="proyectos-title" class="text-heading-2">
-          Trabajo reciente
+          Lo que construyo
         </h2>
         <ul class="mt-8 grid gap-4 md:grid-cols-3">
           {proyectos.map((p) => (
@@ -176,6 +176,7 @@ const schema: Record<string, unknown>[] = [
                 </a>
               </h3>
               <p class="text-muted">{p.data.description}</p>
+              {p.data.stack.length > 0 && <p class="mt-auto pt-2 font-mono text-step--1 text-muted">{p.data.stack.join(' · ')}</p>}
               {p.data.results.length > 0 && (
                 <dl class="mt-2 grid grid-cols-2 gap-2">
                   {p.data.results.slice(0, 2).map((r) => (

@@ -14,6 +14,8 @@ const proyectos = defineCollection({
     stack: z.array(z.string()).default([]),
     /** Public URL of the live project, if it can be shown. */
     url: z.url().optional(),
+    /** Public source code repository, for own or open-source projects. */
+    repo: z.url().optional(),
     /** Before/after numbers shown on the case page. */
     results: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
     order: z.number().default(100),
