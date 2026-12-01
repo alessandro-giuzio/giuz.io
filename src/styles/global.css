@@ -175,10 +175,27 @@
       background: none;
       padding: 0;
     }
-    & img {
-      height: auto;
-      border: 1px solid var(--line);
-      border-radius: 8px;
+  }
+
+  /*
+   * Screenshots (case-study images, landing project cards): framed in the surface colour,
+   * and slightly dimmed in dark mode so white app UI doesn't glare on the dark page.
+   * Same dark-mode test as the theme toggle below: chosen dark, or system dark and light not chosen.
+   */
+  .prose img,
+  .shot {
+    height: auto;
+    background: var(--surface);
+    padding: clamp(0.5rem, 0.3rem + 1vw, 1rem);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  :root[data-theme='dark'] :is(.prose img, .shot) {
+    filter: brightness(0.85);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) :is(.prose img, .shot) {
+      filter: brightness(0.85);
     }
   }
 

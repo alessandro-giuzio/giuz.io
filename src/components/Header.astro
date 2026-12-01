@@ -25,7 +25,8 @@ const nav = await getNav();
         {
           nav.map((item) => (
             <li>
-              <a href={item.href} class="text-muted no-underline hover:text-fg">
+              <!-- inline-block + py-1: at least 24px tall to tap (WCAG 2.5.8). -->
+              <a href={item.href} class="inline-block py-1 text-muted no-underline hover:text-fg">
                 {item.label}
               </a>
             </li>

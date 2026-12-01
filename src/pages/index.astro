@@ -11,10 +11,12 @@ import Base from '@/layouts/Base.astro';
 import { site, personId } from '@/site.config';
 import foto from '@/assets/alessandro.webp';
 import { servicios, faq, herramientas } from '@/data/landing';
+import { joinDots } from '@/lib/text';
 
 const proyectos = (await getCollection('proyectos', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order || b.data.year - a.data.year)
   .slice(0, 3);
+const wide = proyectos.length < 3;
 
 const problemas = [
   {
@@ -94,7 +96,9 @@ const schema: Record<string, unknown>[] = [
 <Base schema={schema}>
   <!-- Hero -->
   <section class="max-w-(--container-prose) space-y-6 pt-4 sm:pt-10" aria-labelledby="hero-title">
-    <p class="font-mono text-step--1 text-muted">{site.jobTitle} · {site.location.city}</p>
+    <p class="font-mono text-step--1 text-muted">
+      {site.jobTitle}&nbsp;· <span class="whitespace-nowrap">{site.location.city}</span>
+    </p>
     <h1 id="hero-title" class="text-heading-1">Tú diseñas, yo lo construyo <em>bien</em>.</h1>
     <p class="text-step-1 text-muted">
       Soy {site.name}. Ayudo a agencias, estudios y diseñadores a convertir sus diseños en sitios rápidos, accesibles
@@ -164,28 +168,49 @@ const schema: Record<string, unknown>[] = [
         <h2 id="proyectos-title" class="text-heading-2">
           Lo que construyo
         </h2>
-        <ul class="mt-8 grid gap-4 md:grid-cols-3">
+        {/*
+          Fewer than 3 projects: one wide card per project (text + screenshot), so a lone card
+          doesn't sit in an empty grid row. From 3 projects on, the usual 3-column grid.
+          The whole card is clickable: the title link's ::after covers the card (no JS).
+        */}
+        <ul class:list={['mt-8 grid gap-4', !wide && 'md:grid-cols-3']}>
           {proyectos.map((p) => (
-            <li class="flex flex-col gap-2 rounded-lg border border-line p-6">
-              <p class="font-mono text-step--1 text-muted">
-                {p.data.client} · {p.data.year}
-              </p>
-              <h3 class="text-heading-3">
-                <a href={`/proyectos/${p.id}/`} class="no-underline hover:underline">
-                  {p.data.title}
-                </a>
-              </h3>
-              <p class="text-muted">{p.data.description}</p>
-              {p.data.stack.length > 0 && <p class="mt-auto pt-2 font-mono text-step--1 text-muted">{p.data.stack.join(' · ')}</p>}
-              {p.data.results.length > 0 && (
-                <dl class="mt-2 grid grid-cols-2 gap-2">
-                  {p.data.results.slice(0, 2).map((r) => (
-                    <div>
-                      <dt class="text-step--1 text-muted">{r.label}</dt>
-                      <dd class="font-mono text-step-1">{r.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+            <li
+              class:list={[
+                'relative grid gap-6 rounded-lg border border-line p-6 transition-colors hover:border-fg',
+                'has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-(--focus)',
+                wide && p.data.cover && 'md:grid-cols-2 md:items-center md:gap-10 md:p-8',
+              ]}
+            >
+              <div class:list={['flex flex-col gap-2', !wide && 'h-full']}>
+                <p class="font-mono text-step--1 text-muted">{joinDots([p.data.client, p.data.year])}</p>
+                <h3 class="text-heading-3">
+                  <a href={`/proyectos/${p.id}/`} class="no-underline after:absolute after:inset-0 focus-visible:outline-none">
+                    {p.data.title}
+                  </a>
+                </h3>
+                <p class="text-muted">{p.data.description}</p>
+                {p.data.stack.length > 0 && <p class="mt-auto pt-2 font-mono text-step--1 text-muted">{joinDots(p.data.stack)}</p>}
+                {p.data.results.length > 0 && (
+                  <dl class="mt-2 grid grid-cols-2 gap-2">
+                    {p.data.results.slice(0, 2).map((r) => (
+                      <div>
+                        <dt class="text-step--1 text-muted">{r.label}</dt>
+                        <dd class="font-mono text-step-1">{r.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                <p class="pt-2 font-medium text-accent" aria-hidden="true">Ver proyecto →</p>
+              </div>
+              {wide && p.data.cover && (
+                <Image
+                  src={p.data.cover}
+                  alt={p.data.coverAlt ?? ''}
+                  widths={[480, 720, 960]}
+                  sizes="(min-width: 768px) 34rem, 90vw"
+                  class="shot h-auto w-full"
+                />
               )}
             </li>
           ))}
