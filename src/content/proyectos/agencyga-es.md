@@ -9,7 +9,7 @@ stack: [Astro, Tailwind CSS v4, DaisyUI, Alpine.js, Netlify]
 url: https://agencyga.es/
 results:
   - label: Rendimiento (Lighthouse, móvil)
-    value: '89 → 98'
+    value: '84 → 98'
   - label: Accesibilidad (Lighthouse, móvil)
     value: '97 → 100'
   - label: Carga en móvil con red lenta (LCP)
@@ -43,9 +43,9 @@ Puntuaciones de Lighthouse en móvil, sobre la página de inicio. «Antes» es l
 
 | Puntuación | Antes | Ahora |
 | --- | --- | --- |
-| Rendimiento | 89 | 98 |
+| Rendimiento | 84 | 98 |
 | Accesibilidad | 97 | 100 |
 | Buenas prácticas | 100 | 100 |
-| SEO | — | 100 |
+| SEO | 95 | 100 |
 
 El contenido principal aparece en 2,4 s con una red 4G lenta y el procesador ralentizado cuatro veces, y nada se mueve mientras carga (CLS 0).
