@@ -55,6 +55,42 @@ export const servicios = [
     ],
     meta: 'Sin permanencia.',
   },
+  {
+    id: 'ia',
+    name: 'Flujos de trabajo con IA',
+    tag: 'Para vuestro equipo',
+    intro:
+      'Preparo a vuestro equipo para trabajar con agentes de IA con reglas claras, sin perder calidad ni el control de lo que entregáis.',
+    items: [
+      'Reglas escritas para vuestros proyectos: stack, accesibilidad, SEO y vuestro estilo',
+      'Comprobaciones automáticas que la IA no puede saltarse: build, accesibilidad y SEO',
+      'Agentes configurados para las tareas de vuestro equipo',
+      'Formación práctica sobre vuestros proyectos reales',
+      'Para equipos que programan y para estudios de diseño que no',
+      'Seguimiento después de la puesta en marcha para ajustar lo que no funcione',
+    ],
+    meta: 'Puesta en marcha y seguimiento.',
+  },
+];
+
+/** "Cómo uso la IA" in #sobre-mi: how I work with AI agents. The new service (#ia) sells the same setup. */
+export const comoUsoIA = [
+  {
+    name: 'Reglas escritas para cada proyecto',
+    text: 'Antes de empezar dejo por escrito cómo es el proyecto: el stack, el nivel de accesibilidad, las reglas de SEO y vuestro estilo. Los agentes de IA trabajan siguiendo esas reglas.',
+  },
+  {
+    name: 'Tareas pequeñas con un final claro',
+    text: 'Cada encargo a un agente tiene un objetivo y una lista de lo que debe cumplir para darse por terminado.',
+  },
+  {
+    name: 'Comprobaciones que no se saltan',
+    text: 'El código pasa por comprobaciones automáticas de build, accesibilidad y SEO. Si algo falla, no avanza.',
+  },
+  {
+    name: 'Mi revisión, siempre',
+    text: 'Leo y entiendo todo antes de entregarlo. La IA me hace más rápido; la responsabilidad sigue siendo mía.',
+  },
 ];
 
 export const faq = [
@@ -86,6 +122,10 @@ export const faq = [
     q: '¿Usas IA para programar?',
     a: 'Sí, como herramienta para trabajar más rápido, pero reviso y entiendo cada línea que entrego. Nunca meto datos confidenciales vuestros o de vuestros clientes en una herramienta de IA sin vuestro permiso.',
   },
+  {
+    q: '¿Qué no incluyen los flujos de trabajo con IA?',
+    a: 'No trato datos personales de vuestros clientes: las reglas y los agentes trabajan sobre código y contenido. No vendo licencias ni os ato a un proveedor: trabajo con la herramienta de IA que ya uséis o elijáis, y la contratáis vosotros. Y no prometo sustituir a nadie del equipo: la IA hace el trabajo más rápido, pero cada entrega la revisa una persona.',
+  },
 ];
 
 export const herramientas = [
@@ -93,9 +133,17 @@ export const herramientas = [
   { area: 'Back-end y CMS', tools: ['PHP', 'Laravel', 'Node.js', 'WordPress', 'Sanity'] },
   { area: 'Diseño', tools: ['Figma'] },
   { area: 'Calidad', tools: ['WCAG 2.2 AA', 'Core Web Vitals', 'SEO técnico'] },
-  { area: 'IA', tools: ['Integraciones con APIs de IA', 'llms.txt y datos estructurados', 'Claude Code', 'Copilot', 'Cursor', 'Jev (TypeSafe)'] },
   { area: 'Despliegue', tools: ['Git', 'Cloudflare', 'Netlify', 'Coolify'] },
 ];
+
+/**
+ * AI tools. Not in the visible "Con qué trabajo" table any more ("Cómo uso la IA" explains the
+ * way of working instead), but still listed in Person.knowsAbout and llms.txt.
+ */
+export const herramientasIA = {
+  area: 'IA',
+  tools: ['Integraciones con APIs de IA', 'llms.txt y datos estructurados', 'Claude Code', 'Copilot', 'Cursor', 'Jev (TypeSafe)'],
+};
 
 /**
  * Person.knowsAbout in the schema: the same tools, but as clean topic names
@@ -108,5 +156,6 @@ const schemaTerms: Record<string, string[]> = {
 };
 export const knowsAbout = [
   'Desarrollo front-end',
-  ...herramientas.flatMap((h) => h.tools).flatMap((t) => schemaTerms[t] ?? [t]),
+  'Flujos de trabajo con agentes de IA',
+  ...[...herramientas, herramientasIA].flatMap((h) => h.tools).flatMap((t) => schemaTerms[t] ?? [t]),
 ];

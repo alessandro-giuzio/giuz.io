@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site } from '@/site.config';
 import { getNav } from '@/lib/nav';
-import { servicios, herramientas } from '@/data/landing';
+import { servicios, herramientas, herramientasIA, comoUsoIA } from '@/data/landing';
 
 /** llms.txt: a plain-text summary of who this is and where things live, for AI crawlers. */
 export const GET: APIRoute = async () => {
@@ -28,7 +28,11 @@ export const GET: APIRoute = async () => {
     '',
     '## Tools',
     '',
-    ...herramientas.map((h) => `- ${h.area}: ${h.tools.join(', ')}`),
+    ...[...herramientas, herramientasIA].map((h) => `- ${h.area}: ${h.tools.join(', ')}`),
+    '',
+    '## How he works with AI',
+    '',
+    ...comoUsoIA.map((p) => `- ${p.name}: ${p.text}`),
     '',
     '## Pages',
     '',

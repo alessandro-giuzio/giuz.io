@@ -10,7 +10,7 @@ import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import { site, personId } from '@/site.config';
 import foto from '@/assets/alessandro.webp';
-import { servicios, faq, herramientas } from '@/data/landing';
+import { servicios, faq, herramientas, comoUsoIA } from '@/data/landing';
 import { joinDots } from '@/lib/text';
 
 const proyectos = (await getCollection('proyectos', ({ data }) => !data.draft))
@@ -137,7 +137,8 @@ const schema: Record<string, unknown>[] = [
   <section id="servicios" class="section" aria-labelledby="servicios-title">
     <p class="eyebrow">Servicios</p>
     <h2 id="servicios-title" class="text-heading-2">Cómo puedo ayudaros</h2>
-    <ul class="mt-8 grid gap-4 md:grid-cols-3">
+    <!-- Four services: 2×2 from md up. Four columns would squeeze the item lists too much. -->
+    <ul class="mt-8 grid gap-4 md:grid-cols-2">
       {
         servicios.map((s) => (
           <li id={s.id} class="flex flex-col gap-3 rounded-lg border border-line bg-surface p-6">
@@ -280,6 +281,37 @@ const schema: Record<string, unknown>[] = [
         ))
       }
     </dl>
+
+    <h3 id="ia-en-mi-trabajo" class="mt-12 text-heading-3">Cómo uso la IA</h3>
+    <div class="mt-4 max-w-(--container-prose) space-y-6">
+      <p class="text-muted">
+        Trabajo con agentes de IA que escriben y revisan código por mí. No los dejo sueltos: los coordino con reglas,
+        tareas y comprobaciones, como a un equipo.
+      </p>
+      <ol class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        {
+          comoUsoIA.map((p, i) => (
+            <li class="space-y-1 border-t border-line pt-4">
+              <p class="font-mono text-step--1 text-accent">{String(i + 1).padStart(2, '0')}</p>
+              <p class="font-medium">{p.name}</p>
+              <p class="text-muted">{p.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="rounded-lg border border-line bg-surface p-6">
+        <p class="font-mono text-step--1 text-accent">Esta web está hecha así</p>
+        <p class="mt-2">
+          giuz.io tiene sus reglas escritas para los agentes. Las tareas se organizan en Linear, cada cambio se hace en una
+          rama aparte, y no sale a producción hasta que el build pasa sin un solo error ni aviso y he revisado las páginas
+          en claro y oscuro, en escritorio y en móvil.
+        </p>
+      </div>
+      <p>
+        ¿Queréis trabajar así en vuestro equipo? Lo monto yo:{' '}
+        <a href="#ia" class="text-accent underline">flujos de trabajo con IA</a>.
+      </p>
+    </div>
 
     <h3 id="faq" class="mt-12 text-heading-3">Preguntas que las agencias suelen hacerse</h3>
     <div class="mt-4 max-w-(--container-prose) divide-y divide-line border-y border-line">
