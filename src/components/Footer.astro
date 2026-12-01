@@ -1,7 +1,10 @@
 ---
+import { getCollection } from 'astro:content';
 import { legalNav, site } from '@/site.config';
 
 const year = new Date().getFullYear();
+// The "Notas" link only appears once at least one note is published (draft: false).
+const hasNotas = (await getCollection('notas', ({ data }) => !data.draft)).length > 0;
 ---
 
 <footer class="border-t border-line">
@@ -14,6 +17,13 @@ const year = new Date().getFullYear();
       >
     </p>
     <p>
+      {
+        hasNotas && (
+          <>
+            <a href="/notas/" class="hover:text-fg">Notas técnicas</a>&nbsp;·{' '}
+          </>
+        )
+      }
       Estudio local: <a href={site.studio.url} class="hover:text-fg">{site.studio.name}</a>
     </p>
     <nav aria-label="Legal">
