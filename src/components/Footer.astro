@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
     class="mx-auto flex max-w-(--container-page) flex-col gap-4 px-5 py-8 text-step--1 text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8"
   >
     <p>
-      © {year} {site.name} · {site.location.city}{' · '}<a href={`mailto:${site.email}`} class="hover:text-fg"
+      © {year} {site.name}&nbsp;· <span class="whitespace-nowrap">{site.location.city}</span>&nbsp;· <a href={`mailto:${site.email}`} class="hover:text-fg"
         >{site.email}</a
       >
     </p>

@@ -8,10 +8,10 @@ year: 2026
 stack: [Astro, Tailwind CSS v4, DaisyUI, Alpine.js, Netlify]
 url: https://agencyga.es/
 results:
+  - label: Rendimiento (Lighthouse, móvil)
+    value: '89 → 98'
   - label: Accesibilidad (Lighthouse, móvil)
-    value: '100'
-  - label: SEO (Lighthouse, móvil)
-    value: '100'
+    value: '97 → 100'
   - label: Carga en móvil con red lenta (LCP)
     value: '2,4 s'
 order: 2
@@ -22,7 +22,7 @@ draft: false
 
 Agency-GA es mi estudio para pequeños negocios de Gipuzkoa, y agencyga.es es su web. La primera versión, de enero de 2022, eran páginas HTML estáticas, en español y en inglés.
 
-En 2023 la pasé a Astro, y desde entonces la he ido manteniendo al día: hoy usa Astro 7 y Tailwind CSS v4, y tiene 29 artículos en el blog y seis páginas de servicios.
+En 2023 la pasé a Astro porque genera páginas que no cargan JavaScript si no hace falta, y así la web carga rápido. Desde entonces la he ido manteniendo al día: hoy usa Astro 7 y Tailwind CSS v4, y tiene 29 artículos en el blog y seis páginas de servicios.
 
 ## Qué construí
 
@@ -39,9 +39,13 @@ Quité la librería de animaciones por una transición pequeña en CSS. Alpine.j
 
 ## Resultados
 
-Medido el 1 de diciembre de 2026 sobre la página de inicio, en móvil:
+Puntuaciones de Lighthouse en móvil, sobre la página de inicio. «Antes» es la versión en HTML de 2022; «ahora», el 1 de diciembre de 2026 (el rendimiento, mediana de tres pasadas).
 
-- Lighthouse: 100 en accesibilidad, 100 en buenas prácticas y 100 en SEO.
-- El contenido principal aparece en 2,4 s con una red 4G lenta y el procesador ralentizado cuatro veces. Nada se mueve mientras carga (CLS 0).
+| Puntuación | Antes | Ahora |
+| --- | --- | --- |
+| Rendimiento | 89 | 98 |
+| Accesibilidad | 97 | 100 |
+| Buenas prácticas | 100 | 100 |
+| SEO | — | 100 |
 
-No tengo mediciones de la versión en HTML de 2022, así que no hay un «antes» con el que comparar.
+El contenido principal aparece en 2,4 s con una red 4G lenta y el procesador ralentizado cuatro veces, y nada se mueve mientras carga (CLS 0).

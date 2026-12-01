@@ -175,6 +175,23 @@
       background: none;
       padding: 0;
     }
+    & table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    & th,
+    & td {
+      text-align: left;
+      padding: 0.5rem 1rem 0.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    & th {
+      font-family: var(--font-mono);
+      font-size: var(--text-step--1);
+      font-weight: 400;
+      color: var(--muted);
+    }
   }
 
   /*
