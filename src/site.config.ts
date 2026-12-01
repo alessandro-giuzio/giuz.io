@@ -11,7 +11,7 @@ export const site = {
   jobTitle: 'Desarrollador front-end',
   tagline: 'Tú diseñas, yo lo construyo bien.',
   description:
-    'Desarrollo front-end para agencias y estudios: white-label, revisiones técnicas y bonos de sesiones. Webs rápidas, accesibles y fáciles de mantener.',
+    'Desarrollo front-end para agencias y estudios: white-label, revisiones técnicas, bonos de sesiones y flujos de trabajo con IA. Webs rápidas y accesibles.',
   location: {
     city: 'Donostia-San Sebastián',
     region: 'Gipuzkoa',

@@ -116,7 +116,7 @@ export const faq = [
   },
   {
     q: '¿Cobras por horas o por proyecto?',
-    a: 'Las dos cosas. La revisión técnica y los proyectos white-label tienen precio cerrado antes de empezar. Para trabajos pequeños o continuos están los bonos de sesiones.',
+    a: 'Las dos cosas. La revisión técnica, los proyectos white-label y la puesta en marcha de los flujos de trabajo con IA tienen precio cerrado antes de empezar. Para trabajos pequeños o continuos están los bonos de sesiones.',
   },
   {
     q: '¿Usas IA para programar?',
